@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دعوة فرح Hazem &amp; Hoda</title>
+<meta name="claude:search" content="دعوة فرح إلكترونية بالعربي لـ Hazem و Hoda، بستايل كلاسيك ملكي كحلي ودهبي. فيها عداد تنازلي وزرار لوكيشن.">
+<meta property="og:title" content="دعوة فرح Hazem &amp; Hoda">
+<meta property="og:description" content="يسعدنا تشريفكم لنا بالحضور">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--navy:#0f1d3a;--deep:#0a1429;--gold:#cfae62;--light:#f1ddA4;--ivory:#f7f1e3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--deep);color:var(--ivory);font-family:Amiri,serif;text-align:center;line-height:1.9;
+padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom))}
+main{max-width:430px;margin:auto;background:var(--navy);border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:-9px;border-radius:220px 220px 8px 8px;padding:78px 26px 40px}
+.bism{color:var(--light);font-size:1.25rem}
+.lead{margin-top:18px;font-size:1.15rem}
+h1{font-family:'Great Vibes',cursive;font-weight:400;color:var(--light);font-size:clamp(3.6rem,19vw,5.2rem);line-height:1.25;margin:14px 0;direction:ltr}
+h1 span{display:block}
+h1 .amp{font-size:.5em;color:var(--gold)}
+hr{border:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:28px 0}
+.date{font-size:1.5rem;font-weight:700;color:var(--light)}
+h2{font-size:1.2rem;font-weight:400;margin-bottom:12px}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.count div{border:1px solid var(--gold);border-radius:40px 40px 6px 6px;padding:12px 0 4px}
+.count b{display:block;font-size:1.8rem;color:var(--light);line-height:1.3;font-variant-numeric:tabular-nums}
+.btn{display:inline-block;margin-top:14px;background:var(--gold);color:var(--deep);text-decoration:none;font-weight:700;font-size:1.15rem;padding:10px 34px;border-radius:40px}
+.btn:focus-visible{outline:3px solid var(--ivory);outline-offset:3px}
+.note{font-size:.95rem;opacity:.8}
+</style>
+</head>
+<body>
+<main>
+  <p class="bism">بسم الله الرحمن الرحيم</p>
+  <p class="bism">﴿ وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾</p>
+  <p class="lead">بكل الحب والفرح<br>ندعوكم لمشاركتنا حفل زفافنا</p>
+  <h1 lang="en"><span>Hazem</span><span class="amp">&amp;</span><span>Hoda</span></h1>
+  <hr>
+  <p class="date" id="date"></p>
+  <p id="time"></p>
+  <p class="note" id="draft" hidden>(ميعاد مبدئي)</p>
+  <hr>
+  <h2 id="cTitle">باقي على فرحتنا</h2>
+  <div class="count" id="count">
+    <div><b id="d">0</b>يوم</div><div><b id="h">0</b>ساعة</div><div><b id="m">0</b>دقيقة</div><div><b id="s">0</b>ثانية</div>
+  </div>
+  <hr>
+  <h2 id="venue"></h2>
+  <p id="address"></p>
+  <a class="btn" id="map" target="_blank" rel="noopener" hidden>افتح اللوكيشن</a>
+  <p class="note" id="noMap">اللوكيشن هيتضاف قريب</p>
+  <hr>
+  <p>حضوركم يزيد فرحتنا<br>بارك الله لنا وجمع بيننا في خير</p>
+</main>
+<script>
+// ===== عدّل بياناتك هنا بس =====
+const INFO = {
+  date: "2027-02-05T20:00:00+02:00", // سنة-شهر-يوم ثم الساعة بنظام 24 (+03:00 في التوقيت الصيفي)
+  isDraft: true,                     // خليها false بعد ما تكتب الميعاد الحقيقي
+  venue: "مكان الفرح",
+  address: "الوراق، الجيزة",
+  mapLink: "https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82%D8%8C+%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9"
+};
+// ================================
+const $ = id => document.getElementById(id);
+const when = new Date(INFO.date);
+const fmt = o => new Intl.DateTimeFormat("ar-EG", {timeZone: "Africa/Cairo", ...o}).format(when);
+$("date").textContent = fmt({weekday:"long", day:"numeric", month:"long", year:"numeric"});
+$("time").textContent = "الساعة " + fmt({hour:"numeric", minute:"2-digit"});
+$("draft").hidden = !INFO.isDraft;
+$("venue").textContent = INFO.venue;
+$("address").textContent = INFO.address;
+if (INFO.mapLink) { $("map").href = INFO.mapLink; $("map").hidden = false; $("noMap").hidden = true; }
+const num = n => n.toLocaleString("ar-EG");
+function tick(){
+  const left = Math.max(0, Math.floor((when - Date.now()) / 1000));
+  $("d").textContent = num(Math.floor(left / 86400));
+  $("h").textContent = num(Math.floor(left / 3600) % 24);
+  $("m").textContent = num(Math.floor(left / 60) % 60);
+  $("s").textContent = num(left % 60);
+  if (!left) { $("cTitle").textContent = "فرحتنا بدأت"; $("count").hidden = true; }
+}
+tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>
